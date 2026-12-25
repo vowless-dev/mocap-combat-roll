@@ -1,10 +1,8 @@
 # Mocap Plus - Combat Roll
 
-Lets you record rolls from [Combat Roll](https://modrinth.com/mod/combat-roll).
+Makes [Combat Roll](https://modrinth.com/mod/combat-roll) rolls show up in mocap recordings. Old recordings need to be redone.
 
-Old recordings don't have the rolls in them, so record those again.
-
-Made for [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod), the original [Motion Capture](https://modrinth.com/mod/motion-capture) (1.4-alpha-10) should work too. Goes on the server, or just in your mods folder for singleplayer.
+Needs [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod). Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10. Only needed on the server.
 
 ## Building
 
