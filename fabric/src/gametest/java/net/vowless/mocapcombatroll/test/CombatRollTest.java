@@ -18,7 +18,7 @@ public class CombatRollTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			world.getClientWorld().waitForChunksRender();
 			command(ctx, world, "gamemode survival @s");
 			command(ctx, world, "mocap settings recording start_instantly true");
 			ctx.waitTicks(60);
