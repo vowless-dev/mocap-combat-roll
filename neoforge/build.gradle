@@ -1,0 +1,28 @@
+plugins
+{
+	id "net.neoforged.moddev" version "${neoforge_moddev_version}"
+}
+
+neoForge
+{
+	version = neoforge_version
+
+	runs
+	{
+		client { client() }
+		server { server() }
+		gameTestServer { type = "gameTestServer" }
+	}
+
+	mods
+	{
+		"${mod_id}" { sourceSet sourceSets.main }
+	}
+}
+
+dependencies
+{
+	// Mocap Plus, Combat Roll and libraries used by it, see README
+	implementation fileTree(dir: rootProject.file("libs/neoforge"), include: "*.jar")
+	compileOnly fileTree(dir: rootProject.file("libs/nested"), include: "*.jar") // libraries from inside of the mods
+}
