@@ -1,8 +1,8 @@
 package net.vowless.mocapcombatroll.test;
 
-import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
-import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.vowless.mocapcombatroll.test.harness.FabricClientGameTest;
+import net.vowless.mocapcombatroll.test.harness.ClientGameTestContext;
+import net.vowless.mocapcombatroll.test.harness.TestSingleplayerContext;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
@@ -18,7 +18,7 @@ public class CombatRollTest implements FabricClientGameTest
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			ctx.waitTicks(100);
 			command(ctx, world, "gamemode survival @s");
 			command(ctx, world, "mocap settings recording start_instantly true");
 			ctx.waitTicks(60);
@@ -26,12 +26,10 @@ public class CombatRollTest implements FabricClientGameTest
 			command(ctx, world, "mocap recording start");
 			ctx.waitTicks(10);
 			double before = z(world);
-			ctx.getInput().holdKey((options) -> options.keyUp);
-			ctx.waitTicks(5);
+						ctx.waitTicks(5);
 			ctx.getInput().holdKeyFor((options) -> net.combat_roll.client.Keybindings.roll, 4);
 			ctx.waitTicks(20);
-			ctx.getInput().releaseKey((options) -> options.keyUp);
-			ctx.waitTicks(10);
+						ctx.waitTicks(10);
 			System.out.println("CR: moved while recording " + (z(world) - before));
 			command(ctx, world, "mocap recording stop");
 			command(ctx, world, "mocap recording save roll");
@@ -59,7 +57,8 @@ public class CombatRollTest implements FabricClientGameTest
 
 	private static void command(ClientGameTestContext ctx, TestSingleplayerContext world, String command)
 	{
-		world.getServer().runCommand("execute as @a[limit=1] at @s run " + command);
+		world.getServer().runOnServer((server) -> server.getCommands().performPrefixedCommand(
+				server.createCommandSourceStack(), "execute as @a[limit=1] at @s run " + command));
 		ctx.waitTick();
 	}
 
