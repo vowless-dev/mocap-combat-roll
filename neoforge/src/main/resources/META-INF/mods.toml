@@ -36,7 +36,7 @@ config="${mod_id}.mixins.json"
 	side="BOTH"
 
 [[dependencies.${mod_id}]]
-	modId="combat_roll"
+	modId="combatroll"
 	type="required"
 	versionRange="*"
 	ordering="AFTER"

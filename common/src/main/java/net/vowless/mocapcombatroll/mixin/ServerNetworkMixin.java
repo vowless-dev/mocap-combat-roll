@@ -1,7 +1,7 @@
 package net.vowless.mocapcombatroll.mixin;
 
-import net.combat_roll.network.Packets;
-import net.combat_roll.network.ServerNetwork;
+import net.combatroll.network.Packets;
+import net.combatroll.network.ServerNetwork;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.vowless.mocapcombatroll.MocapCombatRoll;

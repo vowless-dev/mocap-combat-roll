@@ -1,6 +1,6 @@
 package net.vowless.mocapcombatroll;
 
-import net.combat_roll.network.Packets;
+import net.combatroll.network.Packets;
 import net.minecraft.server.level.ServerPlayer;
 import net.mt1006.mocap.api.v1.MocapAPI;
 import net.mt1006.mocap.api.v1.extension.MocapExtension;
@@ -30,6 +30,6 @@ public class MocapCombatRoll
 	{
 		if (extension == null || !extension.isRecordingActive()) { return; }
 		player.level().getServer().execute(() -> extension.findRecordingByRecordedPlayer(player)
-				.forEach((recording) -> recording.addAction(new RollAction(packet, player.registryAccess()))));
+				.forEach((recording) -> recording.addAction(new RollAction(packet))));
 	}
 }

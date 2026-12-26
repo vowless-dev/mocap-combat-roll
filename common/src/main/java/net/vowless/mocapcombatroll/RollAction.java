@@ -1,10 +1,9 @@
 package net.vowless.mocapcombatroll;
 
 import io.netty.buffer.Unpooled;
-import net.combat_roll.network.Packets;
-import net.combat_roll.network.ServerNetwork;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.combatroll.network.Packets;
+import net.combatroll.network.ServerNetwork;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.mt1006.mocap.api.v1.extension.MocapRecordingData;
 import net.mt1006.mocap.api.v1.extension.actions.MocapAction;
@@ -15,9 +14,9 @@ public class RollAction implements MocapAction
 {
 	private final byte[] data;
 
-	public RollAction(Packets.RollPublish packet, RegistryAccess registryAccess)
+	public RollAction(Packets.RollPublish packet)
 	{
-		RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registryAccess);
+		FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
 		packet.write(buffer);
 		data = new byte[buffer.readableBytes()];
 		buffer.readBytes(data);
@@ -41,7 +40,7 @@ public class RollAction implements MocapAction
 
 		// ID of the player is replaced with ID of the actor by Combat Roll
 		Packets.RollPublish packet = Packets.RollPublish.read(
-				new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(data), ctx.getLevel().registryAccess()));
+				new FriendlyByteBuf(Unpooled.wrappedBuffer(data)));
 		ServerNetwork.handleRollPublish(packet, ctx.getLevel().getServer(), actor);
 		return Result.OK;
 	}

@@ -1,7 +1,7 @@
 package net.vowless.mocapcombatroll.test.mixin;
 
-import net.combat_roll.client.ClientNetwork;
-import net.combat_roll.network.Packets;
+import net.combatroll.client.ClientNetwork;
+import net.combatroll.network.Packets;
 import net.vowless.mocapcombatroll.test.CombatRollTest;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
