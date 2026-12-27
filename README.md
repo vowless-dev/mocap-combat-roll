@@ -1,8 +1,15 @@
 # Mocap Plus - Combat Roll
 
-Makes [Combat Roll](https://modrinth.com/mod/combat-roll) rolls show up in mocap recordings. Old recordings need to be redone.
+Makes [Combat Roll](https://modrinth.com/mod/combat-roll) rolls show up in mocap recordings. Actors roll in the same direction as the recorded player, with the animation.
 
-Needs [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod). Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10. Only needed on the server.
+**How to use it**
+1. Install [Mocap Plus](https://modrinth.com/mod/mocap-plus), Combat Roll and this addon
+2. Record with `/mocap record <name>` and stop with `/mocap stop`
+3. Play it with `/mocap play <name>`
+
+Only the server needs this addon. Recordings from before you installed it need to be redone.
+
+Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10.
 
 ## Building
 
