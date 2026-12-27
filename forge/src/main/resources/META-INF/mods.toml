@@ -11,33 +11,30 @@ displayURL="${homepage}"
 authors="${mod_author}"
 description='''${mod_description}'''
 
-[[mixins]]
-config="${mod_id}.mixins.json"
-
 [[dependencies.${mod_id}]]
-	modId="neoforge"
-	type="required"
+	modId="forge"
+	mandatory=true
 	versionRange="*"
 	ordering="AFTER"
 	side="BOTH"
 
 [[dependencies.${mod_id}]]
 	modId="minecraft"
-	type="required"
-	versionRange="${version_range_neoforge}"
+	mandatory=true
+	versionRange="${version_range_forge}"
 	ordering="AFTER"
 	side="BOTH"
 
 [[dependencies.${mod_id}]]
 	modId="mocap"
-	type="required"
+	mandatory=true
 	versionRange="[1.4-alpha-10,)"
 	ordering="AFTER"
 	side="BOTH"
 
 [[dependencies.${mod_id}]]
-	modId="combat_roll"
-	type="required"
+	modId="combatroll"
+	mandatory=true
 	versionRange="*"
 	ordering="AFTER"
 	side="BOTH"

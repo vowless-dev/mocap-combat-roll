@@ -1,6 +1,6 @@
 package net.vowless.mocapcombatroll;
 
-import net.combat_roll.network.Packets;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.mt1006.mocap.api.v1.MocapAPI;
 import net.mt1006.mocap.api.v1.extension.MocapExtension;
@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 public class MocapCombatRoll
 {
 	public static final String MOD_ID = "mocap_combat_roll";
-	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	private static @Nullable MocapExtension extension = null;
 
 	public static void init()
@@ -25,11 +25,13 @@ public class MocapCombatRoll
 		});
 	}
 
-	/** Called on the network or the server thread, for every attack of a real player. */
-	public static void onRollPublish(Packets.RollPublish packet, ServerPlayer player)
+	/** Called on the network thread, for every roll of a real player. */
+	public static void onRollPublish(FriendlyByteBuf buffer, ServerPlayer player)
 	{
 		if (extension == null || !extension.isRecordingActive()) { return; }
+		byte[] data = new byte[buffer.readableBytes()];
+		buffer.getBytes(buffer.readerIndex(), data); // doesn't move the reader
 		player.level().getServer().execute(() -> extension.findRecordingByRecordedPlayer(player)
-				.forEach((recording) -> recording.addAction(new RollAction(packet, player.registryAccess()))));
+				.forEach((recording) -> recording.addAction(new RollAction(data))));
 	}
 }

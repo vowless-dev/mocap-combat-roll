@@ -6,4 +6,4 @@ Needs [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod). Might also work
 
 ## Building
 
-Put the Mocap Plus, Combat Roll, Cloth Config and Player Animation Library jars in `libs/fabric` and `libs/neoforge` and run `gradlew build`. Each Minecraft version is on its own branch.
+Put the Mocap Plus, Combat Roll, Cloth Config and Player Animation Library jars in `libs/fabric` and `libs/forge` and run `gradlew build`. Each Minecraft version is on its own branch.
